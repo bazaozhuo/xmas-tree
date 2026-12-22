@@ -374,6 +374,17 @@ ornLayer.addEventListener('dblclick', e => {
   if (e.target.closest('g[data-type]')) showReveal();
 });
 
+/* 手机没有"双击"：触摸屏上点一下装饰直接拆礼物（没选挂饰时） */
+const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+if (coarse) {
+  const hintEl = document.querySelector('.tray-hint');
+  if (hintEl) hintEl.textContent = '点一下挂饰，再点树上的位置 · 点树上的装饰拆礼物';
+  ornLayer.addEventListener('click', e => {
+    if (selectedType) return;
+    if (e.target.closest('g[data-type]')) showReveal();
+  });
+}
+
 document.getElementById('revealClose').addEventListener('click', closeReveal);
 document.getElementById('revealDone').addEventListener('click', closeReveal);
 document.getElementById('revealAgain').addEventListener('click', showReveal);
