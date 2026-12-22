@@ -378,23 +378,17 @@ if (new URLSearchParams(location.search).has('demo')) {
    ============================================================ */
 const modeBtn = document.getElementById('modeBtn');
 
-function applyTime(t) {
+function applyTime(t, persist) {
   document.documentElement.dataset.time = t;
   modeBtn.textContent = t === 'day' ? '🌙 夜晚' : '☀ 白天';
   modeBtn.setAttribute('aria-label', t === 'day' ? '切换到夜晚' : '切换到白天');
-  try { localStorage.setItem('xmas-time', t); } catch (e) {}
+  if (persist) { try { localStorage.setItem('xmas-time', t); } catch (e) {} }
 }
 
 modeBtn.addEventListener('click', () => {
-  applyTime(document.documentElement.dataset.time === 'day' ? 'night' : 'day');
+  applyTime(document.documentElement.dataset.time === 'day' ? 'night' : 'day', true);
 });
 
 (function initTime() {
-  let saved = null;
-  try { saved = localStorage.getItem('xmas-time'); } catch (e) {}
-  const qp = new URLSearchParams(location.search);
-  if (qp.has('time')) saved = qp.get('time');
-  const hour = new Date().getHours();
-  const auto = (hour >= 7 && hour < 18) ? 'day' : 'night';
-  applyTime(saved || auto);
+  applyTime(document.documentElement.dataset.time || 'night');
 })();
