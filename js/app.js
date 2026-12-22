@@ -330,8 +330,8 @@ const GIFTS = [
 /* 给 Lindsey 的专属礼物：每个访客第一次拆礼物必出 */
 const SPECIAL_GIFT = {
   who: 'Lindsey',
-  text: '永久有效的「消气券」',
-  sub: '生气可以，但每次最多三分钟；时间一到，不论对错都算 bazaozhuo 输。'
+  text: '一个永远不会顶嘴的抱枕',
+  sub: '想骂就骂，它只管接住。'
 };
 let specialShown = false;
 
