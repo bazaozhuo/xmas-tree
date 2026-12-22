@@ -327,6 +327,14 @@ const GIFTS = [
   { text: '一整片属于你的安静夜晚', sub: '适合什么都不做，只听一首歌。' }
 ];
 
+/* 给 Lindsey 的专属礼物：每个访客第一次拆礼物必出 */
+const SPECIAL_GIFT = {
+  who: 'Lindsey',
+  text: '永久有效的「消气券」',
+  sub: '生气可以，但每次最多三分钟；时间一到，不论对错都算 bazaozhuo 输。'
+};
+let specialShown = false;
+
 let giftIdx = -1;
 const mask = document.getElementById('revealMask');
 const giftEl = document.getElementById('giftBox');
@@ -335,8 +343,18 @@ const revealSub = document.getElementById('revealSub');
 const revealLabel = document.getElementById('revealLabel');
 
 function showReveal() {
-  giftIdx = (giftIdx + 1 + Math.floor(Math.random() * 5)) % GIFTS.length;
-  const g = GIFTS[giftIdx];
+  let g;
+  if (!specialShown) {
+    specialShown = true;
+    g = SPECIAL_GIFT;
+    revealLabel.textContent = 'bazaozhuo 送给 Lindsey 一个';
+    document.querySelector('.reveal-card').classList.add('special');
+  } else {
+    giftIdx = (giftIdx + 1 + Math.floor(Math.random() * 5)) % GIFTS.length;
+    g = GIFTS[giftIdx];
+    revealLabel.textContent = 'bazaozhuo 送你一个';
+    document.querySelector('.reveal-card').classList.remove('special');
+  }
   mask.hidden = false;
   giftEl.classList.remove('opened');
   revealText.textContent = '';
@@ -345,9 +363,8 @@ function showReveal() {
   requestAnimationFrame(() => {
     setTimeout(() => {
       giftEl.classList.add('opened');
-      const g2 = GIFTS[giftIdx];
-      revealText.textContent = g2.text;
-      revealSub.textContent = g2.sub;
+      revealText.textContent = g.text;
+      revealSub.textContent = g.sub;
       revealLabel.style.opacity = '1';
     }, 520);
   });

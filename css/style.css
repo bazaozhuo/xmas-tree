@@ -504,3 +504,8 @@ html[data-time="day"] .reveal-mask{background:rgba(60,40,20,.45)}
 .reveal-card, .nowplaying{ transition: background .6s ease, color .4s ease, border-color .4s ease; }
 
 body.static *{transition:none !important}
+
+.reveal-card.special{
+  border-color:rgba(255,205,120,.75);
+  box-shadow:0 30px 90px rgba(0,0,0,.6), 0 0 80px rgba(255,196,110,.28);
+}
