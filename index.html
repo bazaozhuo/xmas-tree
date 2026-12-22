@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-time="night">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas · 装饰我的圣诞树</title>
+<!-- 小图标（emoji 也可以当 favicon） -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="scene">
+
+  <!-- 房间墙面 + 地板 -->
+  <div class="wall"></div>
+  <div class="floor"></div>
+
+  <!-- 窗外的雪夜 -->
+  <div class="window">
+    <div class="sky">
+      <div class="moon"></div>
+      <div class="stars" id="stars"></div>
+      <div class="hills"></div>
+      <div class="snow" id="snow"></div>
+      <div class="frost"></div>
+    </div>
+    <div class="mullion v"></div>
+    <div class="mullion h"></div>
+    <div class="sill"></div>
+  </div>
+
+  <!-- 桌面上的蜡烛（氛围） -->
+  <div class="table">
+    <div class="candle"><i class="flame"></i></div>
+  </div>
+
+  <!-- 圣诞树 -->
+  <div class="tree-wrap">
+    <div class="glow" id="treeGlow"></div>
+    <svg id="tree" viewBox="0 0 600 620" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2f7d4f"/>
+          <stop offset="1" stop-color="#14512f"/>
+        </linearGradient>
+        <linearGradient id="green2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3b8f5c"/>
+          <stop offset="1" stop-color="#1b5c36"/>
+        </linearGradient>
+        <radialGradient id="g-red" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#ff9d9d"/>
+          <stop offset="45%" stop-color="#e03131"/>
+          <stop offset="100%" stop-color="#7a0f0f"/>
+        </radialGradient>
+        <radialGradient id="g-gold" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fff3b0"/>
+          <stop offset="45%" stop-color="#f0b429"/>
+          <stop offset="100%" stop-color="#8a5a00"/>
+        </radialGradient>
+        <radialGradient id="g-blue" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#b9e2ff"/>
+          <stop offset="45%" stop-color="#3a8ee6"/>
+          <stop offset="100%" stop-color="#0b3a6e"/>
+        </radialGradient>
+        <radialGradient id="g-silver" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="45%" stop-color="#c9d3dd"/>
+          <stop offset="100%" stop-color="#6a7684"/>
+        </radialGradient>
+        <linearGradient id="starg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff7d1"/>
+          <stop offset="1" stop-color="#f7b500"/>
+        </linearGradient>
+        <filter id="glowf" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <ellipse cx="300" cy="590" rx="170" ry="22" fill="#000" opacity=".45"/>
+
+      <!-- 树干 -->
+      <rect x="280" y="520" width="40" height="80" rx="6" fill="#4a2e17"/>
+      <!-- 三层树冠 -->
+      <polygon class="tier" points="300,60 185,258 415,258" fill="url(#green2)"/>
+      <polygon class="tier" points="300,175 145,400 455,400" fill="url(#green)"/>
+      <polygon class="tier" points="300,295 105,540 495,540" fill="url(#green2)"/>
+
+      <!-- 彩灯 -->
+      <g id="lights" class="lights"></g>
+
+      <!-- 装饰球层（拖拽放置到这里） -->
+      <g id="ornLayer"></g>
+
+      <!-- 树顶星星 -->
+      <g id="topStar" filter="url(#glowf)">
+        <polygon points="300,16 316,58 362,58 325,84 339,128 300,100 261,128 275,84 238,58 284,58"
+                 fill="url(#starg)"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 顶部栏 -->
+  <header class="topbar">
+    <h1>Merry Christmas</h1>
+    <div class="controls">
+      <button id="modeBtn" class="ctrl" aria-label="切换白天/夜晚">☀ 白天</button>
+      <button id="musicBtn" class="ctrl">♪ 音乐</button>
+      <button id="lightBtn" class="ctrl">✦ 灯光</button>
+      <button id="snowBtn" class="ctrl">❄ 雪</button>
+      <button id="clearBtn" class="ctrl">↺ 清空</button>
+    </div>
+  </header>
+
+  <!-- 底部挂饰托盘 -->
+  <footer class="tray">
+    <p class="tray-hint">把挂饰拖到树上 · 双击树上的装饰拆礼物</p>
+    <div class="orn-list" id="ornList"></div>
+  </footer>
+
+  <p class="nowplaying" id="nowPlaying"></p>
+
+  <audio id="bgm" loop preload="none"></audio>
+
+  <!-- 拆礼物弹层 -->
+  <div class="reveal-mask" id="revealMask" hidden>
+    <div class="reveal-card">
+      <button class="reveal-close" id="revealClose" aria-label="关闭">✕</button>
+      <div class="gift-box" id="giftBox">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <g class="gift-body">
+            <rect x="40" y="86" width="120" height="90" rx="8" fill="#b3121f"/>
+            <rect x="40" y="86" width="120" height="16" fill="#7e0a12" opacity=".55"/>
+            <rect x="92" y="86" width="16" height="90" fill="#ffd166"/>
+          </g>
+          <g class="gift-lid">
+            <rect x="30" y="58" width="140" height="32" rx="6" fill="#e02333"/>
+            <rect x="92" y="58" width="16" height="32" fill="#ffd166"/>
+            <path d="M100 58 C 76 30, 50 42, 62 56 C 76 70, 96 64, 100 58 Z" fill="#ffd166"/>
+            <path d="M100 58 C 124 30, 150 42, 138 56 C 124 70, 104 64, 100 58 Z" fill="#ffd166"/>
+          </g>
+        </svg>
+      </div>
+      <p class="reveal-label" id="revealLabel" style="opacity:0">bazaozhuo 送你一个</p>
+      <h2 class="reveal-text" id="revealText"></h2>
+      <p class="reveal-sub" id="revealSub"></p>
+      <div class="reveal-actions">
+        <button class="btn" id="revealAgain">再拆一个</button>
+        <button class="btn ghost" id="revealDone">收下</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
